@@ -119,12 +119,15 @@ public class TrainingDummy : MonoBehaviour, IDamageable, IParryable
                 amount = attackDamage,
                 source = transform.position,
                 attacker = gameObject,
-                knockback = attackKnockback
+                knockback = attackKnockback,
+                canParry = true,
+                isMelee = true,
+                groggyValue = 1
             });
         }
     }
 
-    public bool TakeDamage(DamageInfo info)
+    public DamageResult TakeDamage(DamageInfo info)
     {
         float dmg = info.amount * (state == State.Staggered ? staggerDamageMultiplier : 1f);
         Health -= dmg;
@@ -137,10 +140,10 @@ public class TrainingDummy : MonoBehaviour, IDamageable, IParryable
             Debug.Log("[Dummy] 쓰러짐 - 체력 초기화");
             Health = maxHealth;
         }
-        return true;
+        return DamageResult.Hit;
     }
 
-    public void OnParried()
+    public void OnParried(DamageInfo info)
     {
         state = State.Staggered;
         timer = 0f;
